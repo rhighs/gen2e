@@ -4,21 +4,22 @@ We use [Bun](https://bun.com) to install and test, at the version pinned in `pac
 
 ```bash
 bun install
-bun run gate
+bun run check
 ```
 
-`bun run gate` runs these checks, in order:
+`bun run check` runs these checks, in order:
 
-1. Biome
-2. The type check
-3. The unit tests
-4. The scripted e2e lane: real Chromium against the fixture app, with a scripted model and no API key. It runs the `gen2e` command on the project in `packages/gen2e/tests/runner`, and the reference solution of every eval task, so a broken corpus task fails the gate instead of skewing a score.
+1. The comment scan: ast-grep fails on any comment in source, JSON or YAML
+2. Biome
+3. The type check
+4. The unit tests
+5. The scripted e2e lane: real Chromium against the fixture app, with a scripted model and no API key. It runs the `gen2e` command on the project in `packages/gen2e/tests/runner`, and the reference solution of every eval task, so a broken corpus task fails the check instead of skewing a score.
 
 CI runs the same command. A pull request is merged only when it passes.
 
 | Command                    | What it runs                                                                                                               |
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `bun run check:fix`        | Applies Biome's safe fixes.                                                                                                |
+| `bun run lint:fix`         | Applies Biome's safe fixes.                                                                                                |
 | `bun run test:integration` | The LLM integration tests. They need `OPENAI_API_KEY` and are skipped without it.                                          |
 | `bun run test:e2e`         | The live Playwright suite against the fixture app. It needs a model key and Chromium (`bunx playwright install chromium`). |
 | `bun run eval:replay`      | The eval corpus, served from a cache.                                                                                      |
@@ -41,6 +42,10 @@ These are the gaps between this repo and the guidelines we follow. Each one has 
 | `exactOptionalPropertyTypes` is off                                       | 24 errors       | Option objects pass `undefined` explicitly.                                                        | The errors are fixed and the flag is turned on.                            |
 | zod instead of Effect Schema; errors are thrown, not returned with Effect | 5 files use zod | The AI SDK takes zod tool schemas natively; Effect would add a large dependency for a few schemas. | We adopt Effect across the packages.                                       |
 | No runtime dependency ceiling                                             | none            | Not measured yet.                                                                                  | A guard counts runtime dependencies per package against a written ceiling. |
+
+## Prompt version
+
+`GEN2E_PROMPT_VERSION` in `packages/gen2e/src/playwright-gen.ts` is part of every cache key. Bump it whenever the system message changes.
 
 ## Releasing
 

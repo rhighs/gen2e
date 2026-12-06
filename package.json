@@ -17,10 +17,11 @@
     "test:e2e": "bun run --filter './packages/gen2e' test:e2e",
     "eval": "bun packages/gen2e/tests/evals/run.ts",
     "eval:replay": "bun packages/gen2e/tests/evals/run.ts --replay",
-    "check": "biome check .",
-    "check:fix": "biome check --write .",
-    "gate": "bun run check && bun run typecheck && bun run test && bun run test:e2e:scripted",
-    "release": "bun run gate && bun run --filter './packages/*' release",
+    "comments": "ast-grep scan -c .ast-grep/sgconfig.yml",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "check": "bun run comments && bun run lint && bun run typecheck && bun run test && bun run test:e2e:scripted",
+    "release": "bun run check && bun run --filter './packages/*' release",
     "test:e2e:scripted": "bun run --filter ./packages/gen2e test:e2e:scripted"
   },
   "keywords": [
@@ -33,6 +34,7 @@
   "author": "Roberto Montalti",
   "license": "MIT",
   "devDependencies": {
+    "@ast-grep/cli": "0.51.3",
     "@biomejs/biome": "2.6.5",
     "@types/bun": "1.4.4",
     "typescript": "6.0.3"
