@@ -59,8 +59,8 @@ describe("recordStepTelemetry", () => {
       .trim()
       .split("\n");
     expect(lines).toHaveLength(2);
-    expect(JSON.parse(lines[0]).ident).toBe("one");
-    expect(JSON.parse(lines[1]).ident).toBe("two");
+    expect(JSON.parse(lines[0] ?? "").ident).toBe("one");
+    expect(JSON.parse(lines[1] ?? "").ident).toBe("two");
   });
 
   test("honors GEN2E_TELEMETRY_PATH pointing at a file", () => {

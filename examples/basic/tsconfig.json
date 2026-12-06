@@ -4,6 +4,8 @@
     "moduleResolution": "Bundler",
     "target": "ES2022",
     "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
     "noEmit": true,
     "skipLibCheck": true,
     "types": ["bun"],

@@ -778,7 +778,7 @@ export const formatReport = (report: EvalReport): string => {
     "result",
   ];
   const row = (cells: (string | number)[]): string =>
-    cells.map((cell, index) => String(cell).padEnd(widths[index])).join(" ");
+    cells.map((cell, index) => String(cell).padEnd(widths[index] ?? 0)).join(" ");
   const cost = (value?: number): string => (value === undefined ? "-" : `$${value.toFixed(6)}`);
 
   const lines = [
@@ -921,7 +921,7 @@ export const run = async (options: EvalRunOptions = {}): Promise<EvalReport> => 
     browser = await chromium.launch();
     for (let rep = 0; rep < runs; rep++) {
       for (const task of corpus.tasks) {
-        const staticPath = mode === "replay" ? staticPaths[0] : staticPaths[rep];
+        const staticPath = (mode === "replay" ? staticPaths[0] : staticPaths[rep]) ?? "";
         const execution = await executeTask({
           task,
           browser,

@@ -35,23 +35,23 @@ export const runtimeExecutionInfo = (
   const stack = readStack();
   if (stack) {
     const win = isWindows();
-    const stackLine = stack.split("\n")[depth];
+    const stackLine = stack.split("\n")[depth] ?? "";
     const match = regex.exec(stackLine);
     if (match?.length) {
-      const file = match[1].split(win ? "\\" : "/").pop();
+      const file = match[1]?.split(win ? "\\" : "/").pop();
       const [filepathLC] = match;
       let filepath = "";
       let _line = "";
       let _col = "";
       if (win) {
-        const [vol, path, line, col] = filepathLC.strip(")").strip("(").split(":");
+        const [vol, path, line = "", col = ""] = filepathLC.strip(")").strip("(").split(":");
         filepath = `${vol}:${path}`;
         _line = line;
         _col = col;
       } else {
-        [filepath, _line, _col] = filepathLC.strip(")").strip("(").split(":");
+        [filepath = "", _line = "", _col = ""] = filepathLC.strip(")").strip("(").split(":");
       }
-      const [funcName] = stackLine.trim().replace("at ", "").split(" ");
+      const [funcName = ""] = stackLine.trim().replace("at ", "").split(" ");
       const line = parseInt(_line, 10);
       const col = parseInt(_col, 10);
       result.funcName = funcName;
