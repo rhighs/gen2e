@@ -1,4 +1,3 @@
-// Nightly eval harness: model mode scores generation, replay mode serves the corpus from a cache without any model call.
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -51,7 +50,6 @@ export type EvalRunOptions = {
   model?: string;
   runs?: number;
   minPass?: number;
-  /** The k in success-within-k. */
   maxAttempts?: number;
   screenshot?: Gen2EScreenshotUsagePolicy;
   staticPath?: string;
@@ -59,7 +57,6 @@ export type EvalRunOptions = {
   telemetryPath?: string;
   corpusPath?: string;
   port?: number;
-  /** When false, assumes the fixture app is already reachable and never spawns it. */
   manageServer?: boolean;
 };
 
@@ -259,7 +256,6 @@ const parseVerification = (value: unknown, where: string): EvalVerification => {
   return verification;
 };
 
-// Fails loudly on a malformed task so a broken corpus never produces a misleading report.
 export const loadCorpus = (corpusPath: string): EvalCorpus => {
   let raw: unknown;
   try {
@@ -313,7 +309,6 @@ export const loadCorpus = (corpusPath: string): EvalCorpus => {
   return { version: typeof version === "number" ? version : 1, tasks: parsed };
 };
 
-// Compares through the string form so `"3"` and `3` both pass.
 export const checkExpectation = (
   expectation: EvalExpectation,
   actual: unknown,
@@ -413,7 +408,6 @@ export const checkTask = async (
     : { ok: false, detail: `${task.id}: ${failures.join("; ")}` };
 };
 
-// Tasks run sequentially, so a consumed-line cursor is enough to avoid re-counting records.
 class TelemetryReader {
   private consumed = 0;
 
@@ -480,7 +474,6 @@ const isFixtureReachable = async (url: string): Promise<boolean> => {
   }
 };
 
-// Reuses an already reachable fixture app, in which case `stop` is a no-op.
 const ensureFixtureServer = async (port: number): Promise<FixtureServer> => {
   const baseUrl = fixtureUrl(port);
   if (await isFixtureReachable(baseUrl)) {
@@ -520,7 +513,6 @@ const ensureFixtureServer = async (port: number): Promise<FixtureServer> => {
   throw new Error(`fixture server did not become reachable at ${baseUrl} within 30s:\n${output}`);
 };
 
-// A run with `EVAL_RUNS > 1` writes `rep-*` directories, so replay falls back to the newest one with steps.
 export const resolveReplayStaticPath = (basePath: string): string => {
   if (existsSync(path.join(basePath, "steps"))) {
     return basePath;
@@ -856,7 +848,6 @@ const restoreEnv = (previous: PreviousEnv): void => {
   }
 };
 
-// Throws on configuration and infrastructure failures; task failures only show in `summary.exitCode`.
 export const run = async (options: EvalRunOptions = {}): Promise<EvalReport> => {
   const mode: EvalMode =
     options.mode ?? (process.env.EVAL_MODE?.trim().toLowerCase() === "replay" ? "replay" : "model");

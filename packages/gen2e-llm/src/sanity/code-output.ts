@@ -11,7 +11,6 @@ const MARKDOWN_TYPESCRIPT_BLOCK_TOKEN = "```typescript";
 const MARKDOWN_JAVASCRIPT_BLOCK_TOKEN = "```javascript";
 
 export const sanitizeCodeOutput = (llmOutput: string): string => {
-  // Models sometimes wrap code in markdown fences despite being told not to.
   if (llmOutput.length > 6) {
     for (let k = 0; k < llmOutput.length - 6; ++k) {
       if (llmOutput.substring(k, k + MARKDOWN_BLOCK_TOKEN.length) === "```" && k > 0) {

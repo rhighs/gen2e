@@ -10,7 +10,6 @@ type ModelPrice = {
   completion: number;
 };
 
-// USD per 1M tokens; GEN2E_PRICING_FILE holds `{ "<model>": { "prompt", "completion" } }` overrides.
 const PRICE_PER_MILLION: Record<string, ModelPrice> = {
   "gpt-4o-mini": { prompt: 0.15, completion: 0.6 },
   "gpt-4o": { prompt: 2.5, completion: 10 },
@@ -23,7 +22,6 @@ const PRICE_PER_MILLION: Record<string, ModelPrice> = {
 const isFiniteNumber = (value: unknown): value is number =>
   typeof value === "number" && Number.isFinite(value);
 
-// Read on every estimate so env changes apply; a malformed file is ignored.
 const readOverrideFile = (): Record<string, ModelPrice> => {
   const file = process.env.GEN2E_PRICING_FILE?.trim();
   if (!file) {

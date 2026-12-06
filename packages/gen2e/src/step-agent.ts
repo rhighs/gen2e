@@ -131,7 +131,6 @@ const withoutDom = (m: ModelMessage): ModelMessage => {
   return m;
 };
 
-// Each re-capture repeats the whole DOM; only the latest copy is worth its tokens.
 export const keepLatestDom = (messages: readonly ModelMessage[]): ModelMessage[] => {
   let last = -1;
   messages.forEach((m, i) => {
@@ -166,7 +165,6 @@ export const runStepAgent = async (init: Gen2EStepAgentInit): Promise<Gen2EStepA
 
   let revision: DomRevision | undefined;
 
-  // Outlines and debug tags mutate the DOM, so a capture that draws them reads the revision afterwards.
   const capture = async (useScreenshot: boolean): Promise<WebSnapshotResult> => {
     const outlines = useScreenshot && (visualInfoLevel === "medium" || visualInfoLevel === "high");
     const before = outlines ? undefined : await getDomRevision(page);

@@ -5,9 +5,7 @@ export type Gen2EEnv = {
   USE_STATIC_STORE: boolean;
   LOG_STEP: boolean;
   REPLAY_ONLY: boolean;
-  /** "regen" regenerates a cached step that drifted; "fail" throws `Gen2EStaleCacheError`. */
   STALE_CACHE: string;
-  /** Setting it enables the cost ladder by default. */
   CHEAP_MODEL: string;
 };
 

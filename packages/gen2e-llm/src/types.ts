@@ -58,21 +58,13 @@ export type Gen2ELLMAgent<T extends Gen2ELLMAgentTask, R> = (
 
 export type Gen2ELLMAgentBuilderOptions = {
   debug?: boolean;
-  /** Also used for any OpenAI-compatible endpoint. */
   openaiApiKey?: string;
-  /** Falls back to OPENAI_BASE_URL. */
   baseURL?: string;
-  /** Reported in usage stats so callers can invalidate caches when the prompt changes. */
   promptVersion?: string;
-  /** Tried in order when the current model fails with a retryable error. */
   fallbackModels?: Gen2ELLMAgentModel[];
-  /** Maximum number of fallback models to try. Defaults to 2. */
   maxFallbacks?: number;
-  /** Base delay in ms before a fallback retry, doubled per retry. Defaults to 250. */
   retryBackoffMs?: number;
-  /** Maximum model turns per task, tool calls included. Defaults to 10. */
   maxTurns?: number;
-  /** Retries the AI SDK makes on the same model before an error surfaces. */
   maxRetries?: number;
 };
 

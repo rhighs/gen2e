@@ -22,7 +22,6 @@ export const isModelSupported = (model: unknown): model is Gen2ELLMAgentModel =>
 export const modelId = (model: Gen2ELLMAgentModel): string =>
   typeof model === "string" ? model : `${model.provider}:${model.modelId}`;
 
-// Chat Completions for custom endpoints, which rarely implement the Responses API; the Responses API for OpenAI itself.
 export const resolveModel = (
   model: Gen2ELLMAgentModel,
   endpoint: Gen2EModelEndpoint = {},
@@ -68,7 +67,6 @@ const VISION_HINTS = [
   "mistral-medium",
 ];
 
-// A name-based guess; the `force` screenshot policy attaches images regardless.
 export const modelSupportsImage = (model: Gen2ELLMAgentModel): boolean => {
   const id = (typeof model === "string" ? model : model.modelId).toLowerCase();
   return VISION_HINTS.some((hint) => id.includes(hint));

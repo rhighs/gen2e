@@ -35,7 +35,6 @@ const resolveTelemetryPath = (): string => {
   return looksLikeDir ? path.join(configured, "telemetry.jsonl") : configured;
 };
 
-/** Never throws: telemetry must not fail a test, so write errors are only debug-logged. */
 export const recordStepTelemetry = (record: Gen2EStepTelemetry): void => {
   if (!isEnabled()) {
     return;

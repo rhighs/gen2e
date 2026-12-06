@@ -102,7 +102,6 @@ const envVars = (): Gen2EVars => {
 
 let cached: Gen2EConfig | undefined;
 
-// Loaded on first use: a config file that imports gen2e would otherwise see this module half-initialized.
 export const config = (): Gen2EConfig => {
   if (!cached) {
     const loaded = loadConfig() ?? {};
