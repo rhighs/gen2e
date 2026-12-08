@@ -16,7 +16,6 @@ export interface StaticStore {
 
   makeStatic: (ident: string, content: StaticGenStep, options?: { overwrite?: boolean }) => void;
 
-  /** Takes precedence over `makeIdent` when implemented. */
   makeIdentFromContext?: (ctx: StaticKeyContext) => string;
 
   quarantine?: (ident: string, reason: string) => void;

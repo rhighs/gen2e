@@ -2,7 +2,6 @@ name: Nightly evaluation
 
 on:
   schedule:
-    # Every day at 03:17 UTC.
     - cron: "17 3 * * *"
   workflow_dispatch:
 
@@ -15,15 +14,14 @@ jobs:
     timeout-minutes: 45
 
     env:
-      # Boolean string: secrets cannot be referenced from a step `if`
-      # expression, so the gate is computed here and the secret itself is only
-      # injected into the model step.
       HAS_OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY != '' }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
 
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
         with:
           bun-version-file: package.json
 
@@ -54,7 +52,7 @@ jobs:
 
       - name: Upload eval report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: eval-report
           path: eval-report*.json

@@ -149,7 +149,6 @@ const step = async (
           failure = { error };
         }
 
-        // A served entry that fails is a failed hit, not a miss.
         cache = "hit";
 
         if (!failure) {
@@ -368,7 +367,6 @@ const resolveLadder = (ladder: Gen2EGenOptions["ladder"]): Gen2ELadderOptions | 
     };
   }
 
-  // Config `ladder: false` wins over a cheap model set in the env.
   if (globalConfig.ladder === false) {
     return undefined;
   }

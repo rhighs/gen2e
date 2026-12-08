@@ -2,7 +2,6 @@ import { describe, expect, test } from "bun:test";
 import type { StaticGenStep, StaticStore } from "@rhighs/gen2e-core";
 
 export type StoreContractOptions = {
-  /** Writes raw bytes, bypassing the store API; without it the malformed-entry case is skipped. */
   seedRaw?: (ident: string, raw: string) => void;
 };
 
@@ -40,7 +39,6 @@ export const runStoreContractTests = (
 
     test("malformed or empty entries fetch as undefined", () => {
       if (!options.seedRaw) {
-        // the store has no raw write path, the case is not expressible
         return;
       }
 

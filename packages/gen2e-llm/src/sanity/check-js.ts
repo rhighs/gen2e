@@ -30,7 +30,6 @@ export const validateJSCode = (code: string): boolean => {
   }
 };
 
-// A denylist, not a sandbox: it stops generated code from casually reaching Node, but determined code can still get around it.
 export const findForbiddenJS = (code: string): string | undefined => {
   let found: string | undefined;
 

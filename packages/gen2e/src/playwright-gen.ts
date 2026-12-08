@@ -82,7 +82,6 @@ You follow this set of rules when proposing solutions:
        }
 `;
 
-// Part of every cache key: bump it whenever the system message changes.
 export const GEN2E_PROMPT_VERSION = "2026-11-13.2";
 
 export const DOM_HEADER = "This is the DOM of the page:";

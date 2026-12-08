@@ -16,7 +16,6 @@ export type Gen2EGenPolicies = {
   maxRetries?: number;
 };
 
-/** The first attempt runs on `cheapModel` with `cheapScreenshot` ("off" unless the policy is "force"). */
 export type Gen2ELadderOptions = {
   cheapModel?: Gen2ELLMAgentModel;
   cheapScreenshot?: Gen2EScreenshotUsagePolicy;
@@ -29,11 +28,8 @@ export type Gen2EGenOptions = {
   baseURL?: string;
   policies?: Gen2EGenPolicies;
   saveContext?: boolean;
-  /** Also enabled by `GEN2E_CHEAP_MODEL` or the config file. */
   ladder?: boolean | Gen2ELadderOptions;
-  /** A cache miss throws `Gen2ECacheMissError`; nothing is generated or written. */
   replayOnly?: boolean;
-  /** Values for `{{name}}` placeholders in the task. The model sees the names only and reads values from `vars`. */
   vars?: Gen2EVars;
 };
 
@@ -100,11 +96,8 @@ export type Gen2EConfig = {
   replayOnly?: boolean;
   cheapModel?: Gen2ELLMAgentModel;
   ladder?: boolean;
-  /** Globs for the files `gen2e run` picks up. Default: `**\/*.gen2e` and `**\/*.gen2e.ts`. */
   tests?: string[];
-  /** Values for `{{name}}` placeholders in every step. `--var name=value` overrides them. */
   vars?: Gen2EVars;
-  /** Passed to Playwright as is, except `testDir`, `testMatch` and `projects`. */
   playwright?: PlaywrightTestConfig;
 };
 

@@ -1,7 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { getDomRevision, installDomRevisionTracker } from "../../src/snapshot";
 
-// Real-browser coverage for the DOM revision counters, against the fixture server from playwright.config.ts.
 test.describe("dom revision tracking", () => {
   test("detects an in-place dom mutation", async ({ page }) => {
     await installDomRevisionTracker(page);

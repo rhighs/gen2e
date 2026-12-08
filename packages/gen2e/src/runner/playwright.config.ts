@@ -9,7 +9,6 @@ const pw = config().playwright ?? {};
 const exact = (f: string) => new RegExp(`^${f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`);
 const servers = pw.webServer ? [pw.webServer].flat() : [];
 
-// This file lives inside the package, so every path Playwright would resolve against it is pinned to the project root.
 export default defineConfig({
   ...pw,
   testDir: root,

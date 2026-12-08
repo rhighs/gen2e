@@ -35,7 +35,6 @@ export const scriptedModel = (turns: LanguageModelV4GenerateResult[], modelId = 
 export const promptText = (model: MockLanguageModelV4, call: number): string =>
   JSON.stringify(model.doGenerateCalls[call]?.prompt ?? []);
 
-// Answers each step by the first route whose key appears in the prompt, so it works across processes and in any order.
 export const routedModel = (routes: [string, string][], modelId = "scripted") =>
   new MockLanguageModelV4({
     modelId,

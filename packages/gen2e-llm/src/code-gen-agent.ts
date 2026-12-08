@@ -30,7 +30,7 @@ This is your task: ${message}
 ${
   attempts?.length
     ? `\
-These are past attemps, try something different:
+These are past attempts, try something different:
 ${attempts}
   `
     : ""
@@ -132,7 +132,6 @@ export const createCodeGenAgent: Gen2ELLMAgentBuilder<Gen2ELLMCodeGenAgent> = (
     return [primary, ...candidates.slice(0, maxFallbacks)];
   };
 
-  // Misconfiguration such as a missing API key surfaces when the agent is created.
   resolveModel(model, endpoint);
 
   return async (task, hooks): Promise<Gen2ELLMAgentResult<string>> => {

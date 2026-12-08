@@ -59,6 +59,16 @@
           }
         }
       }
+    },
+    {
+      "includes": ["packages/gen2e/src/runner/plain-tests.ts"],
+      "linter": {
+        "rules": {
+          "security": {
+            "noGlobalEval": "off"
+          }
+        }
+      }
     }
   ]
 }

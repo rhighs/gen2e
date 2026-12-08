@@ -2,7 +2,6 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { StaticGenStep, StaticStore } from "@rhighs/gen2e-core";
 
-// `key` is the store's raw key, so a bundle is exact only between stores of the same kind.
 export type BundleEntry = {
   key: string;
   content: StaticGenStep;
@@ -34,7 +33,6 @@ export const exportStoreToDir = (store: BundleableStaticStore, dir: string): num
   return entries.length;
 };
 
-// A missing bundle file imports nothing; a malformed one throws.
 export const importDirIntoStore = (
   dir: string,
   store: BundleableStaticStore,

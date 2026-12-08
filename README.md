@@ -190,18 +190,21 @@ export default defineConfig({
 });
 ```
 
-| Setting                  | What it does                                                                                     |
-| ------------------------ | ------------------------------------------------------------------------------------------------ |
-| `tests`                  | Globs for the test files. Default `**/*.gen2e` and `**/*.gen2e.ts`.                              |
-| `vars`                   | Values for `{{name}}` placeholders. `--var` overrides them.                                      |
-| `playwright`             | Playwright config: `use`, `webServer`, `retries`, `reporter` and so on. gen2e sets the projects. |
-| `policies.maxRetries`    | How many times the agent may run code on the page before the step fails. Default 3.              |
-| `policies.screenshot`    | `model` (vision models only), `onfail`, `force` or `off`.                                        |
-| `cheapModel`, `ladder`   | Try a cheaper model with the DOM only first; switch to the main model after a failure.           |
-| `GEN2E_REPLAY_ONLY=1`    | Serve only from the cache. A miss fails the test.                                                |
-| `GEN2E_STALE_CACHE=fail` | Fail instead of regenerating a cached step whose locator stopped matching.                       |
-| `GEN2E_STATIC_PATH`      | Cache directory. Default `.static`.                                                              |
-| `GEN2E_TELEMETRY=1`      | Write one JSON line per step to `.gen2e/telemetry.jsonl`.                                        |
+| Setting                        | What it does                                                                                     |
+| ------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `tests`                        | Globs for the test files. Default `**/*.gen2e` and `**/*.gen2e.ts`.                              |
+| `vars`                         | Values for `{{name}}` placeholders. `--var` overrides them.                                      |
+| `playwright`                   | Playwright config: `use`, `webServer`, `retries`, `reporter` and so on. gen2e sets the projects. |
+| `policies.maxRetries`          | How many times the agent may run code on the page before the step fails. Default 3.              |
+| `policies.screenshot`          | `model` (vision models only), `onfail`, `force` or `off`.                                        |
+| `cheapModel`, `ladder`         | Try a cheaper model with the DOM only first; switch to the main model after a failure.           |
+| `GEN2E_CHEAP_MODEL`            | Cheap model id; setting it turns the ladder on unless the config sets `ladder: false`.           |
+| `GEN2E_REPLAY_ONLY=1`          | Serve only from the cache. A miss fails the test.                                                |
+| `GEN2E_STALE_CACHE=fail`       | Fail instead of regenerating a cached step whose locator stopped matching.                       |
+| `GEN2E_STATIC_PATH`            | Cache directory. Default `.static`.                                                              |
+| `GEN2E_TELEMETRY=1`            | Write one JSON line per step to `.gen2e/telemetry.jsonl`.                                        |
+| `GEN2E_NETWORKIDLE_TIMEOUT_MS` | How long a snapshot waits for the network to go idle. Default 2000.                              |
+| `GEN2E_PRICING_FILE`           | JSON file of `{ "<model>": { "prompt", "completion" } }` prices in USD per 1M tokens.            |
 
 ## How it works
 

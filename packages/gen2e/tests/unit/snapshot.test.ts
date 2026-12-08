@@ -93,8 +93,8 @@ describe("dom revision tracking", () => {
 
     await expect(installDomRevisionTracker(page)).resolves.toBeUndefined();
 
-    expect(frames[0].evaluate).toHaveBeenCalledWith(expect.any(Function));
-    expect(frames[1].evaluate).toHaveBeenCalledWith(expect.any(Function));
+    expect(frames[0]?.evaluate).toHaveBeenCalledWith(expect.any(Function));
+    expect(frames[1]?.evaluate).toHaveBeenCalledWith(expect.any(Function));
   });
 
   test("counts frame navigations and sums frame mutations", async () => {

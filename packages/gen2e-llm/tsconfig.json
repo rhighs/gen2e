@@ -9,6 +9,7 @@
     "noImplicitAny": true,
     "noImplicitOverride": true,
     "strict": true,
+    "noUncheckedIndexedAccess": true,
     "target": "ES2022",
     "useUnknownInCatchVariables": true,
     "skipLibCheck": true,

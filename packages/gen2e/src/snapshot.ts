@@ -102,7 +102,7 @@ const sanitizeHtml = (
 
   if (logger) {
     const p = Math.floor(((subject.length - s.length) / subject.length) * 100);
-    logger.debug(`html shrinked by ${p}%`, {
+    logger.debug(`html shrunk by ${p}%`, {
       orig: subject.length,
       sanitized: s.length,
     });
@@ -119,7 +119,6 @@ export type WebSnapshotOptions = {
   pageOutlines?: boolean;
   pageDataTags?: boolean;
   debug?: boolean;
-  /** Defaults to 2000ms, or `GEN2E_NETWORKIDLE_TIMEOUT_MS`. */
   networkIdleTimeoutMs?: number;
 };
 
@@ -128,7 +127,6 @@ export type WebSnapshotResult = {
   screenshot?: Buffer;
 };
 
-/** Any increase between two reads means a captured snapshot is stale. */
 export type DomRevision = {
   navigations: number;
   mutations: number;
@@ -168,7 +166,6 @@ const isTimeoutError = (error: unknown): boolean => {
   return err.name === "TimeoutError" || /timeout .*exceeded/i.test(err.message ?? "");
 };
 
-// Kept off the page object so repeated installs stay idempotent.
 const pageRevisions = new WeakMap<object, PageRevisionState>();
 
 const MUTATION_COUNTER_INIT_SCRIPT = () => {
@@ -179,7 +176,6 @@ const MUTATION_COUNTER_INIT_SCRIPT = () => {
   if (typeof w.__gen2eMutations !== "number") {
     w.__gen2eMutations = 0;
   }
-  // The script also runs against already-open documents the init script may have seen; keep one observer.
   if (w.__gen2eMutationObserver) {
     return;
   }
@@ -194,9 +190,7 @@ const MUTATION_COUNTER_INIT_SCRIPT = () => {
       characterData: true,
     });
     w.__gen2eMutationObserver = observer;
-  } catch (_err) {
-    // init scripts run again on every navigation; a failed observe is not fatal
-  }
+  } catch (_err) {}
 };
 
 type MutationCounterTarget = {
@@ -212,12 +206,9 @@ const installMutationCounterInDocument = async (
 
   try {
     await target.evaluate(MUTATION_COUNTER_INIT_SCRIPT);
-  } catch (_err) {
-    // cross-origin, detached or mock documents are not tracked
-  }
+  } catch (_err) {}
 };
 
-// `addInitScript` only runs on navigation or frame attach, so documents already open need the counter injected directly.
 const installMutationCountersInOpenDocuments = (page: Page): Promise<void> => {
   const targets: MutationCounterTarget[] = [];
 
@@ -225,9 +216,7 @@ const installMutationCountersInOpenDocuments = (page: Page): Promise<void> => {
     if (typeof (page as MutationCounterTarget | undefined)?.evaluate === "function") {
       targets.push(page as MutationCounterTarget);
     }
-  } catch (_err) {
-    // not a real page
-  }
+  } catch (_err) {}
 
   try {
     if (typeof page?.frames === "function") {
@@ -240,9 +229,7 @@ const installMutationCountersInOpenDocuments = (page: Page): Promise<void> => {
         }
       }
     }
-  } catch (_err) {
-    // not a real page
-  }
+  } catch (_err) {}
 
   return Promise.all(targets.map(installMutationCounterInDocument)).then(() => undefined);
 };
@@ -262,17 +249,12 @@ export const installDomRevisionTracker = async (page: Page): Promise<void> => {
 
     if (typeof page.addInitScript === "function") {
       try {
-        // Awaited so a navigation right after the install cannot race the init script.
         await page.addInitScript(MUTATION_COUNTER_INIT_SCRIPT);
-      } catch (_err) {
-        // instrumentation must never fail the caller
-      }
+      } catch (_err) {}
     }
 
     await installMutationCountersInOpenDocuments(page);
-  } catch (_err) {
-    // instrumentation must never fail the caller
-  }
+  } catch (_err) {}
 };
 
 export const getDomRevision = async (page: Page): Promise<DomRevision> => {
@@ -294,19 +276,14 @@ export const getDomRevision = async (page: Page): Promise<DomRevision> => {
           if (typeof value === "number" && Number.isFinite(value)) {
             mutations += value;
           }
-        } catch (_err) {
-          // cross-origin or detached frame: count as no mutations
-        }
+        } catch (_err) {}
       }
     }
-  } catch (_err) {
-    // not a real page, report zeros
-  }
+  } catch (_err) {}
 
   return { navigations, mutations };
 };
 
-// page.frames() includes the main frame, so this covers the page and every iframe.
 const resolvePageContent = async (page: Page, logger?: Gen2ELogger): Promise<string> => {
   const contents: string[] = [];
   for (const f of page.frames()) {
@@ -341,7 +318,6 @@ body *::before {
   content: attr(data-tag) " " counter(el-counter);
 }`;
 
-// Draws the debug styles for the screenshot and returns a function that takes them off the page again.
 const decoratePage = async (
   page: Page,
   dataTags: string[] | undefined,
@@ -440,7 +416,6 @@ export const getSnapshot = async (
 
     let buffer: Buffer;
     try {
-      // JPEG is the only format whose size can be capped through `quality`.
       buffer = await page.screenshot({
         type: "jpeg",
         fullPage: opts.screenshotFullPage ?? false,

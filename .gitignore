@@ -8,7 +8,6 @@ coverage/
 .env.*
 .DS_Store
 
-# gen2e
 .static
 .static-eval
 .gen2e/

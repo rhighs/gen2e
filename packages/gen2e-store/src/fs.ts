@@ -42,7 +42,6 @@ if (shouldPreload) {
 
 let tmpFileCounter = 0;
 
-// Returns false when the target exists and `overwrite` is off: the first writer wins.
 const writeStepFile = (target: string, content: StaticGenStep, overwrite: boolean): boolean => {
   const dir = path.dirname(target);
   if (!existsSync(dir)) {
@@ -71,9 +70,7 @@ const writeStepFile = (target: string, content: StaticGenStep, overwrite: boolea
   } finally {
     try {
       unlinkSync(tmpPath);
-    } catch (_err) {
-      // tmp was already renamed away or never created
-    }
+    } catch (_err) {}
   }
 };
 
@@ -105,7 +102,6 @@ export const FSStaticStore: BundleableStaticStore = {
     }
   },
 
-  // A successful write refreshes the preload map so an overwritten entry heals in this process.
   makeStatic: (ident: string, content: StaticGenStep, options?: { overwrite?: boolean }) => {
     if (writeStepFile(stepFilePath(ident), content, !!options?.overwrite) && shouldPreload) {
       preloadedSteps.set(`${wrapIdent(ident)}.gen.step`, content);
@@ -128,7 +124,6 @@ export const FSStaticStore: BundleableStaticStore = {
     preloadedSteps.delete(`${wrapIdent(ident)}.gen.step`);
   },
 
-  // `key` is the file name without the `.gen.step` suffix.
   exportEntries: (): BundleEntry[] => {
     const dir = stepsDirPath();
     let files: string[];
@@ -145,9 +140,7 @@ export const FSStaticStore: BundleableStaticStore = {
         if (content && typeof content === "object" && typeof content.expression === "string") {
           entries.push({ key: file.slice(0, -".gen.step".length), content });
         }
-      } catch (_err) {
-        // malformed entries are not exportable
-      }
+      } catch (_err) {}
     }
     return entries;
   },
